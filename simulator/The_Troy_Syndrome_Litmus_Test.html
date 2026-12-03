@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulators & Litmus Tests – Democraticus</title>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Simulators &amp; Litmus Tests – Democraticus</title>
+<style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Arial, sans-serif;
@@ -214,339 +215,52 @@
       border-top: 1px solid #333;
       margin-top: 60px;
     }
-  </style>
+  
+.options {flex-wrap:wrap;} .opt-btn {min-width:120px;} .opt-btn[aria-pressed="true"] {background:#8B0000;border-color:#ff7777;} details {margin-top:16px;} summary {cursor:pointer;color:#ddd;} #progress {margin-top:20px;} .result-container p {font-size:1.1em;} @media(max-width:600px){.quiz-card{padding:18px}.simulator-nav{flex-wrap:wrap}.opt-btn{min-width:105px}} @media(prefers-reduced-motion:reduce){.spark{animation:none}}</style>
 </head>
 <body>
-
 <div class="fixed-header">
-  <div class="header-container">
-    <a href="/" class="logo">Democraticus</a>
-    <nav class="main-menu">
-      <a href="/">Home</a>
-      <a href="/books/">Books</a>
-      <a href="/articles/">Articles</a>
-      <a href="/simulator/" class="active">Simulator</a>
-      <a href="/assemblies/">Assemblies</a>
-      <a href="/gallery/">Gallery</a>
-      <a href="/about/">About</a>
-    </nav>
-  </div>
+<div class="header-container">
+<a class="logo" href="/">Democraticus</a>
+<nav class="main-menu">
+<a href="/">Home</a>
+<a href="/books/">Books</a>
+<a href="/articles/">Articles</a>
+<a class="active" href="/simulator/">Simulator</a>
+<a href="/assemblies/">Assemblies</a>
+<a href="/gallery/">Gallery</a>
+<a href="/about/">About</a>
+</nav>
 </div>
-
+</div>
 <!-- Switcher per scegliere quale simulatore visualizzare -->
 <div class="simulator-nav">
-  <button class="nav-tab" onclick="switchTool('doublebind')">Double Bind Simulator</button>
-  <button class="nav-tab active-tab" onclick="switchTool('litmustest')">The Troy Syndrome Litmus Test</button>
+<button class="nav-tab" onclick="switchTool('doublebind')">Double Bind Simulator</button>
+<button class="nav-tab active-tab" onclick="switchTool('litmustest')">The Troy Syndrome Litmus Test</button>
 </div>
-
 <div class="container">
-
-  <!-- TOOL 1: Double Bind Simulator -->
-  <div id="section-doublebind" class="tool-section">
-    <h1>Double Bind Simulator</h1>
-    <p class="subtitle">Experience how institutional double binds trap civic agency.</p>
-    <div style="background: #111; border: 1px solid #333; border-radius: 12px; padding: 40px; text-align: center;">
-      <p style="font-size: 1.2em; color: #ccc;">[Il tuo codice attuale del Double Bind Simulator va inserito qui dentro]</p>
-    </div>
-  </div>
-
-  <!-- TOOL 2: The Troy Syndrome Litmus Test (21 Questions) -->
-  <div id="section-litmustest" class="tool-section active-section">
-    <h1>The Troy Syndrome Litmus Test</h1>
-    <p class="subtitle">Check your immunity level against cognitive capture and manufactured consent.</p>
-
-    <div id="quiz-form">
-
-      <!-- Question 1 -->
-      <div class="quiz-card" id="q1">
-        <div class="question-number">Symptom 01</div>
-        <div class="question-text">Do you hear about the exact same crisis or conflict every single day across mainstream media and social media platforms?</div>
-        <div class="explanation">
-          Constant repetition and total media saturation are the primary tools of epistemic capture. When a narrative is blasted 24/7 into your daily life, it ceases to be information and becomes psychological conditioning.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(1, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(1, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 2 -->
-      <div class="quiz-card" id="q2">
-        <div class="question-number">Symptom 02</div>
-        <div class="question-text">Have you noticed media figures, commentators, or influencers who post or broadcast multiple times a day about a single war, generating endless minute-by-minute details and outrage, while showing almost total indifference to any other structural or social issue?</div>
-        <div class="explanation">
-          These perpetual monocultists of conflict are vital cogs in the war machine. By keeping your attention permanently locked onto one crisis through manufactured urgency, they prevent you from looking at the systemic, political, and domestic reality all around you.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(2, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(2, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 3 -->
-      <div class="quiz-card" id="q3">
-        <div class="question-number">Symptom 03</div>
-        <div class="question-text">Does what you hear constantly spell out in black and white who is right and who is evil, leaving no room for complexity or neutral analysis?</div>
-        <div class="explanation">
-          This is the classic manichean framework of manufactured consent. By dividing the world into absolute heroes and absolute villains, the system bypasses rational critique and triggers an emotional, tribal reflex.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(3, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(3, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 4 -->
-      <div class="quiz-card" id="q4">
-        <div class="question-number">Symptom 04</div>
-        <div class="question-text">Do you find yourself emotionally invested in the outcome of conflicts that have no direct impact on your daily survival, rooting for one side as if it were a sports team?</div>
-        <div class="explanation">
-          The <em>Troy Syndrome</em> converts geopolitical engineering into spectator entertainment, binding the citizen's identity to distant power struggles.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(4, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(4, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 5 -->
-      <div class="quiz-card" id="q5">
-        <div class="question-number">Symptom 05</div>
-        <div class="question-text">Have you noticed a systematic insistence on starting the story of a conflict from a specific "Day Zero", ignoring all prior historical events, treaties, or geopolitical provocations?</div>
-        <div class="explanation">
-          Truncating the timeline prevents people from understanding structural causes, transforming the immediate spark of a conflict into an unprovoked act of pure malice.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(5, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(5, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 6 -->
-      <div class="quiz-card" id="q6">
-        <div class="question-number">Symptom 06</div>
-        <div class="question-text">Have you observed the gradual, silent re-narration of past events and details to fit the current ideological narrative without public acknowledgment?</div>
-        <div class="explanation">
-          History is rewritten in real time so that past agreements and warnings fade away, aligning collective memory smoothly with current mobilization needs.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(6, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(6, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 7 -->
-      <div class="quiz-card" id="q7">
-        <div class="question-number">Symptom 07</div>
-        <div class="question-text">Are athletes, musicians, intellectuals, and historical figures from the adversary's culture routinely banned, canceled, or boycotted solely based on their nationality?</div>
-        <div class="explanation">
-          Collective punishment and cultural cancellation enforce ideological conformity through social fear and isolate populations from human empathy.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(7, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(7, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 8 -->
-      <div class="quiz-card" id="q8">
-        <div class="question-number">Symptom 08</div>
-        <div class="question-text">Is every proposal for diplomatic negotiation, truce, or dialogue routinely dismissed by authorities and media as "appeasement" or "weakness"?</div>
-        <div class="explanation">
-          Semantic inversion rebrands diplomacy as a moral failing, ensuring that military escalation remains the only acceptable path on the table.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(8, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(8, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 9 -->
-      <div class="quiz-card" id="q9">
-        <div class="question-number">Symptom 09</div>
-        <div class="question-text">Is there a total refusal to examine or understand at least some of the security concerns or historical reasons driving the opposing side's actions?</div>
-        <div class="explanation">
-          Refusing to understand an adversary's logic is strategic blindness enforced intentionally to make compromise structurally impossible.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(9, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(9, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 10 -->
-      <div class="quiz-card" id="q10">
-        <div class="question-number">Symptom 10</div>
-        <div class="question-text">Does public discourse completely omit any serious, sober analysis of the catastrophic existential risks (such as nuclear escalation) that your own nation is running?</div>
-        <div class="explanation">
-          Musil's Horse operates through an anesthetic silence: extreme existential dangers are quietly removed from public debate while minor provocations are amplified.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(10, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(10, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 11 -->
-      <div class="quiz-card" id="q11">
-        <div class="question-number">Symptom 11</div>
-        <div class="question-text">Does any action taken by your own side get automatically justified as a "necessary mistake" or defense, while identical actions by the adversary are branded as proof of pure evil?</div>
-        <div class="explanation">
-          Double standards and moral bipolarity ensure that critical self-reflection is completely suspended within the domestic populace.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(11, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(11, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 12 -->
-      <div class="quiz-card" id="q12">
-        <div class="question-number">Symptom 12</div>
-        <div class="question-text">Do you find that questioning the official narrative or asking for verification is immediately treated as a sign of betrayal or sympathy for the enemy?</div>
-        <div class="explanation">
-          When skepticism is criminalized as treason, dissent is neutralized before it can organize or influence public policy.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(12, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(12, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 13 -->
-      <div class="quiz-card" id="q13">
-        <div class="question-number">Symptom 13</div>
-        <div class="question-text">Are emergency powers, military budget surges, and exceptional legislative measures normalized as permanent features of governance under the constant shadow of crisis?</div>
-        <div class="explanation">
-          The permanent state of exception bypasses normal democratic accountability and re-aligns society toward a permanent wartime posture.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(13, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(13, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 14 -->
-      <div class="quiz-card" id="q14">
-        <div class="question-number">Symptom 14</div>
-        <div class="question-text">Do you feel that independent analysts, peace advocates, or contextual voices are systematically excluded, de-platformed, or smeared in mainstream media?</div>
-        <div class="explanation">
-          Phase 5 of the Litmus Protocol seals the exit ramps of public debate by choking off alternative perspectives and punishing non-conformity.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(14, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(14, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 15 -->
-      <div class="quiz-card" id="q15">
-        <div class="question-number">Symptom 15</div>
-        <div class="question-text">Have you caught yourself accepting that war or total confrontation is ultimately inevitable, resigning yourself to the clash as if it were weather rather than a political choice?</div>
-        <div class="explanation">
-          Cognitive normalization achieves its final victory when citizens stop imagining peace and begin viewing catastrophic conflict as a natural law.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(15, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(15, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 16 -->
-      <div class="quiz-card" id="q16">
-        <div class="question-number">Symptom 16</div>
-        <div class="question-text">Have you experienced the "doublethink" trap where the adversary is portrayed simultaneously as weak, failing, and incompetent, yet also as an overwhelming existential threat capable of destroying civilization?</div>
-        <div class="explanation">
-          This contradiction keeps the public arrogant enough to reject negotiation, yet frightened enough to accept unlimited military spending and emergency rule.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(16, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(16, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 17 -->
-      <div class="quiz-card" id="q17">
-        <div class="question-number">Symptom 17</div>
-        <div class="question-text">Have you heard large-scale conflict justified through biological alibis, claiming it is an inevitable pressure valve driven by human density or resource scarcity rather than political management?</div>
-        <div class="explanation">
-          Elites use flawed models (like Universe 25) to disguise structured inequality and resource monopolies as laws of nature, removing accountability from power.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(17, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(17, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 18 -->
-      <div class="quiz-card" id="q18">
-        <div class="question-number">Symptom 18</div>
-        <div class="question-text">Have you noticed how society is urged to form a tight, uncritical in-group (a crowd) unified by the projected threat of an opposing collective (the Gegenmasse) designed to trigger aggressive self-defense?</div>
-        <div class="explanation">
-          As Elias Canetti demonstrated, power maintains control by manufacturing an external counter-crowd, transforming domestic fear into unthinking collective hostility.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(18, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(18, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 19 -->
-      <div class="quiz-card" id="q19">
-        <div class="question-number">Symptom 19</div>
-        <div class="question-text">Have you observed how material economic drivers (such as resource control, trade corridors, or strategic power shifts) are systematically masked behind pure moral crusades and values?</div>
-        <div class="explanation">
-          Following the timeless Trojan model, populations are given a chivalric cover story because no one would willingly march for raw corporate or geopolitical balance sheets.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(19, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(19, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 20 -->
-      <div class="quiz-card" id="q20">
-        <div class="question-number">Symptom 20</div>
-        <div class="question-text">Have you noticed how the concrete, horrifying human memory of past disasters—such as nuclear destruction—has been replaced by abstract technical jargon and normalized as a manageable risk?</div>
-        <div class="explanation">
-          Anesthetic silence strips away the visceral reality of cataclysm, making unthinkable destruction seem like an acceptable gamble in a strategic game.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(20, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(20, 'no')">No</button>
-        </div>
-      </div>
-
-      <!-- Question 21 -->
-      <div class="quiz-card" id="q21">
-        <div class="question-number">Symptom 21</div>
-        <div class="question-text">Deep down, do you sense that the relentless wave of emotional conditioning is quietly molding you to desire or accept a final escalation?</div>
-        <div class="explanation">
-          The ultimate objective of the <em>Troy Syndrome</em>: to manufacture consent so deeply that the public actively desires the conflict designed by elites.
-        </div>
-        <div class="options">
-          <button class="opt-btn" onclick="answer(21, 'yes')">Yes</button>
-          <button class="opt-btn" onclick="answer(21, 'no')">No</button>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Result Box -->
-    <div id="result-container" class="result-container">
-      <div class="fireworks-container" id="fireworks"></div>
-      <h2>Assessment Complete</h2>
-      <p id="result-text"></p>
-    </div>
-
-  </div>
-
+<!-- TOOL 1: Double Bind Simulator -->
+<div class="tool-section" id="section-doublebind">
+<h1>Double Bind Simulator</h1>
+<p class="subtitle">Experience how institutional double binds trap civic agency.</p>
+<div style="background: #111; border: 1px solid #333; border-radius: 12px; padding: 40px; text-align: center;">
+<p style="font-size: 1.2em; color: #ccc;">[Il tuo codice attuale del Double Bind Simulator va inserito qui dentro]</p>
 </div>
-
-<footer>
-  © Democraticus 2026 – Creative Commons BY-SA 4.0
-</footer>
-
+</div>
+<!-- TOOL 2: The Troy Syndrome Litmus Test (21 Questions) -->
+<div class="tool-section active-section" id="section-litmustest">
+<h1>The Troy Syndrome Litmus Test</h1>
+<p class="subtitle">30 symptoms of cognitive capture — 2027 expanded edition</p>
+<div id="quiz-form"><p>Choose a specific conflict, information environment and time period. Answer before reading the explanations. These are warning signs, not proof of a coordinated campaign or a validated measure of immunity.</p><p id="progress" role="status">0 / 30 answered</p><progress id="progressbar" max="30" style="width:100%;margin-bottom:20px" value="0"></progress><div class="quiz-card" id="q1"><div class="question-number">Symptom 01 · Observation</div><div class="question-text">Do you hear about the exact same crisis or conflict every single day across mainstream media and social media platforms?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(1,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(1,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(1,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(1,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Constant repetition and total media saturation are the primary tools of epistemic capture. When a narrative is blasted 24/7 into your daily life, it ceases to be information and becomes psychological conditioning.</div></details></div><div class="quiz-card" id="q2"><div class="question-number">Symptom 02 · Observation</div><div class="question-text">Have you noticed media figures, commentators, or influencers who post or broadcast multiple times a day about a single war, generating endless minute-by-minute details and outrage, while showing almost total indifference to any other structural or social issue?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(2,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(2,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(2,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(2,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">These perpetual monocultists of conflict are vital cogs in the war machine. By keeping your attention permanently locked onto one crisis through manufactured urgency, they prevent you from looking at the systemic, political, and domestic reality all around you.</div></details></div><div class="quiz-card" id="q3"><div class="question-number">Symptom 03 · Observation</div><div class="question-text">Does what you hear constantly spell out in black and white who is right and who is evil, leaving no room for complexity or neutral analysis?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(3,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(3,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(3,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(3,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">This is the classic manichean framework of manufactured consent. By dividing the world into absolute heroes and absolute villains, the system bypasses rational critique and triggers an emotional, tribal reflex.</div></details></div><div class="quiz-card" id="q4"><div class="question-number">Symptom 04 · Self-reflection</div><div class="question-text">Do you find yourself emotionally invested in the outcome of conflicts that have no direct impact on your daily survival, rooting for one side as if it were a sports team?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(4,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(4,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(4,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(4,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">The Troy Syndrome converts geopolitical engineering into spectator entertainment, binding the citizen's identity to distant power struggles.</div></details></div><div class="quiz-card" id="q5"><div class="question-number">Symptom 05 · Observation</div><div class="question-text">Have you noticed a systematic insistence on starting the story of a conflict from a specific "Day Zero", ignoring all prior historical events, treaties, or geopolitical provocations?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(5,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(5,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(5,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(5,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Truncating the timeline prevents people from understanding structural causes, transforming the immediate spark of a conflict into an unprovoked act of pure malice.</div></details></div><div class="quiz-card" id="q6"><div class="question-number">Symptom 06 · Observation</div><div class="question-text">Have you observed the gradual, silent re-narration of past events and details to fit the current ideological narrative without public acknowledgment?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(6,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(6,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(6,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(6,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">History is rewritten in real time so that past agreements and warnings fade away, aligning collective memory smoothly with current mobilization needs.</div></details></div><div class="quiz-card" id="q7"><div class="question-number">Symptom 07 · Observation</div><div class="question-text">Are athletes, musicians, intellectuals, and historical figures from the adversary's culture routinely banned, canceled, or boycotted solely based on their nationality?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(7,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(7,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(7,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(7,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Collective punishment and cultural cancellation enforce ideological conformity through social fear and isolate populations from human empathy.</div></details></div><div class="quiz-card" id="q8"><div class="question-number">Symptom 08 · Observation</div><div class="question-text">Is every proposal for diplomatic negotiation, truce, or dialogue routinely dismissed by authorities and media as "appeasement" or "weakness"?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(8,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(8,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(8,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(8,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Semantic inversion rebrands diplomacy as a moral failing, ensuring that military escalation remains the only acceptable path on the table.</div></details></div><div class="quiz-card" id="q9"><div class="question-number">Symptom 09 · Observation</div><div class="question-text">Is there a total refusal to examine or understand at least some of the security concerns or historical reasons driving the opposing side's actions?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(9,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(9,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(9,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(9,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Refusing to understand an adversary's logic is strategic blindness enforced intentionally to make compromise structurally impossible.</div></details></div><div class="quiz-card" id="q10"><div class="question-number">Symptom 10 · Observation</div><div class="question-text">Does public discourse completely omit any serious, sober analysis of the catastrophic existential risks (such as nuclear escalation) that your own nation is running?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(10,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(10,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(10,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(10,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Musil's Horse operates through an anesthetic silence: extreme existential dangers are quietly removed from public debate while minor provocations are amplified.</div></details></div><div class="quiz-card" id="q11"><div class="question-number">Symptom 11 · Observation</div><div class="question-text">Does any action taken by your own side get automatically justified as a "necessary mistake" or defense, while identical actions by the adversary are branded as proof of pure evil?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(11,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(11,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(11,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(11,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Double standards and moral bipolarity ensure that critical self-reflection is completely suspended within the domestic populace.</div></details></div><div class="quiz-card" id="q12"><div class="question-number">Symptom 12 · Observation</div><div class="question-text">Do you find that questioning the official narrative or asking for verification is immediately treated as a sign of betrayal or sympathy for the enemy?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(12,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(12,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(12,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(12,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">When skepticism is criminalized as treason, dissent is neutralized before it can organize or influence public policy.</div></details></div><div class="quiz-card" id="q13"><div class="question-number">Symptom 13 · Observation</div><div class="question-text">Are emergency powers, military budget surges, and exceptional legislative measures normalized as permanent features of governance under the constant shadow of crisis?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(13,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(13,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(13,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(13,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">The permanent state of exception bypasses normal democratic accountability and re-aligns society toward a permanent wartime posture.</div></details></div><div class="quiz-card" id="q14"><div class="question-number">Symptom 14 · Observation</div><div class="question-text">Do you feel that independent analysts, peace advocates, or contextual voices are systematically excluded, de-platformed, or smeared in mainstream media?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(14,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(14,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(14,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(14,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Phase 5 of the Litmus Protocol seals the exit ramps of public debate by choking off alternative perspectives and punishing non-conformity.</div></details></div><div class="quiz-card" id="q15"><div class="question-number">Symptom 15 · Self-reflection</div><div class="question-text">Have you caught yourself accepting that war or total confrontation is ultimately inevitable, resigning yourself to the clash as if it were weather rather than a political choice?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(15,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(15,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(15,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(15,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Cognitive normalization achieves its final victory when citizens stop imagining peace and begin viewing catastrophic conflict as a natural law.</div></details></div><div class="quiz-card" id="q16"><div class="question-number">Symptom 16 · Observation</div><div class="question-text">Have you experienced the "doublethink" trap where the adversary is portrayed simultaneously as weak, failing, and incompetent, yet also as an overwhelming existential threat capable of destroying civilization?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(16,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(16,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(16,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(16,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">This contradiction keeps the public arrogant enough to reject negotiation, yet frightened enough to accept unlimited military spending and emergency rule.</div></details></div><div class="quiz-card" id="q17"><div class="question-number">Symptom 17 · Observation</div><div class="question-text">Have you heard large-scale conflict justified through biological alibis, claiming it is an inevitable pressure valve driven by human density or resource scarcity rather than political management?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(17,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(17,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(17,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(17,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Elites use flawed models (like Universe 25) to disguise structured inequality and resource monopolies as laws of nature, removing accountability from power.</div></details></div><div class="quiz-card" id="q18"><div class="question-number">Symptom 18 · Observation</div><div class="question-text">Have you noticed how society is urged to form a tight, uncritical in-group (a crowd) unified by the projected threat of an opposing collective (the Gegenmasse) designed to trigger aggressive self-defense?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(18,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(18,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(18,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(18,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">As Elias Canetti demonstrated, power maintains control by manufacturing an external counter-crowd, transforming domestic fear into unthinking collective hostility.</div></details></div><div class="quiz-card" id="q19"><div class="question-number">Symptom 19 · Observation</div><div class="question-text">Have you observed how material economic drivers (such as resource control, trade corridors, or strategic power shifts) are systematically masked behind pure moral crusades and values?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(19,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(19,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(19,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(19,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Following the timeless Trojan model, populations are given a chivalric cover story because no one would willingly march for raw corporate or geopolitical balance sheets.</div></details></div><div class="quiz-card" id="q20"><div class="question-number">Symptom 20 · Observation</div><div class="question-text">Have you noticed how the concrete, horrifying human memory of past disasters—such as nuclear destruction—has been replaced by abstract technical jargon and normalized as a manageable risk?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(20,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(20,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(20,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(20,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Anesthetic silence strips away the visceral reality of cataclysm, making unthinkable destruction seem like an acceptable gamble in a strategic game.</div></details></div><div class="quiz-card" id="q21"><div class="question-number">Symptom 21 · Self-reflection</div><div class="question-text">Deep down, do you sense that the relentless wave of emotional conditioning is quietly molding you to desire or accept a final escalation?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(21,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(21,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(21,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(21,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">The ultimate objective of the Troy Syndrome : to manufacture consent so deeply that the public actively desires the conflict designed by elites.</div></details></div><div class="quiz-card" id="q22"><div class="question-number">Symptom 22 · Observation</div><div class="question-text">Have you noticed that numerous apparently independent media outlets reproduce the same claims, vocabulary or images without independently verifying their original source?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(22,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(22,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(22,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(22,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Repetition is not independent corroboration. Trace claims to their earliest available source and distinguish shared reporting from documented coordination.</div></details></div><div class="quiz-card" id="q23"><div class="question-number">Symptom 23 · Observation</div><div class="question-text">Does your social media feed increasingly present material confirming your existing convictions while exposing you less frequently to credible opposing arguments?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(23,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(23,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(23,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(23,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Personalized ranking can reinforce existing beliefs. Compare feeds, sources and search results before attributing the pattern to deliberate manipulation.</div></details></div><div class="quiz-card" id="q24"><div class="question-number">Symptom 24 · Observation</div><div class="question-text">Are extraordinary claims, emotionally disturbing images or videos accepted as authentic primarily because they confirm the prevailing narrative?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(24,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(24,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(24,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(24,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Emotional plausibility is not provenance. Verify dates, origins, context and independent evidence, including for synthetic media.</div></details></div><div class="quiz-card" id="q25"><div class="question-number">Symptom 25 · Observation</div><div class="question-text">Are the economic beneficiaries of military escalation, reconstruction, sanctions or increased public indebtedness rarely subjected to serious public scrutiny?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(25,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(25,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(25,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(25,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Follow contracts, ownership, budgets and financial incentives. Benefiting from a policy does not by itself establish responsibility for it.</div></details></div><div class="quiz-card" id="q26"><div class="question-number">Symptom 26 · Observation</div><div class="question-text">Are international law, human rights and national sovereignty invoked selectively, depending on whether the alleged violator is an ally or an adversary?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(26,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(26,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(26,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(26,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Apply the same legal and evidentiary standards while accounting for relevant differences in facts and applicable law.</div></details></div><div class="quiz-card" id="q27"><div class="question-number">Symptom 27 · Observation</div><div class="question-text">Are citizens expected to bear the financial, social and physical consequences of geopolitical decisions without meaningful participation in making those decisions?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(27,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(27,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(27,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(27,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Examine who authorizes decisions, who can challenge them and who bears their costs.</div></details></div><div class="quiz-card" id="q28"><div class="question-number">Symptom 28 · Observation</div><div class="question-text">Have you noticed that predictions and official justifications that subsequently prove false rarely lead to accountability or a reassessment of the credibility of their authors?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(28,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(28,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(28,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(28,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Keep a dated record of claims, corrections and consequences. Distinguish reasonable forecasting errors from persistent misrepresentation.</div></details></div><div class="quiz-card" id="q29"><div class="question-number">Symptom 29 · Self-reflection</div><div class="question-text">Do you find yourself demanding stronger evidence for claims that contradict your convictions than for claims that confirm them?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(29,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(29,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(29,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(29,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">Apply the Symmetry Test to your own reasoning. Reverse the identities of the actors and compare your evidentiary demands.</div></details></div><div class="quiz-card" id="q30"><div class="question-number">Symptom 30 · Self-reflection</div><div class="question-text">Would you struggle to identify what evidence could persuade you that your preferred side, government or trusted commentator was fundamentally wrong?</div><div class="options"><button aria-pressed="false" class="opt-btn" onclick="answer(30,'yes',this)" type="button">Yes</button><button aria-pressed="false" class="opt-btn" onclick="answer(30,'partial',this)" type="button">Partially</button><button aria-pressed="false" class="opt-btn" onclick="answer(30,'no',this)" type="button">No</button><button aria-pressed="false" class="opt-btn" onclick="answer(30,'unknown',this)" type="button">Uncertain</button></div><details><summary>Explanation</summary><div class="explanation">A belief that cannot be revised by any conceivable evidence is insulated from correction. Specify what would change your conclusion.</div></details></div></div>
+<!-- Result Box -->
+<div class="result-container" id="result-container">
+<div class="fireworks-container" id="fireworks"></div>
+<h2>Assessment Complete</h2>
+<p id="result-text"></p>
+<button class="opt-btn" onclick="resetTest()">Reset assessment</button></div>
+</div>
+</div>
+<footer>© Democraticus 2027 – Creative Commons BY-SA 4.0</footer>
 <script>
   function switchTool(toolName) {
     const doubleBindSec = document.getElementById('section-doublebind');
@@ -566,50 +280,10 @@
     }
   }
 
-  const totalQuestions = 21;
-  let answersState = {};
-
-  function answer(qNumber, choice) {
-    answersState[qNumber] = choice;
-    const card = document.getElementById('q' + qNumber);
-    const buttons = card.querySelectorAll('.opt-btn');
-    
-    buttons.forEach(btn => {
-      btn.classList.remove('selected-yes', 'selected-no');
-    });
-
-    if (choice === 'yes') {
-      buttons[0].classList.add('selected-yes');
-    } else {
-      buttons[1].classList.add('selected-no');
-    }
-
-    card.classList.add('answered');
-
-    if (Object.keys(answersState).length === totalQuestions) {
-      showResult();
-    }
-  }
-
-  function showResult() {
-    let yesCount = Object.values(answersState).filter(val => val === 'yes').length;
-    const resultContainer = document.getElementById('result-container');
-    const resultText = document.getElementById('result-text');
-    const fireworks = document.getElementById('fireworks');
-
-    resultContainer.style.display = 'block';
-
-    if (yesCount >= 6) {
-      fireworks.style.display = 'block';
-      createFireworks();
-      resultText.innerHTML = "<strong>Congratulations! They are preparing you for a fine war, and the goal is to make you desire it!</strong><br><small>(Because unless many people desire it, it is hard to wage it!)</small>";
-    } else {
-      resultText.innerHTML = "<strong>Excellent cognitive immune resistance!</strong><br>It appears you have unmasked the Trojan horse and the mechanics of manufactured consent. Keep cultivating critical doubt and civic sovereignty.";
-    }
-
-    resultContainer.scrollIntoView({ behavior: 'smooth' });
-  }
-
+const totalQuestions=30; let answersState={}; const personal=new Set([4,15,21,29,30]);
+function answer(n,v,btn){answersState[n]=v; document.querySelectorAll('#q'+n+' button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn))); document.getElementById('q'+n).classList.add('answered'); let count=Object.keys(answersState).length; document.getElementById('progress').textContent=count+' / 30 answered';document.getElementById('progressbar').value=count;if(count===30)showResult();}
+function showResult(){let r=document.getElementById('result-container');let first=r.style.display!=='block';r.style.display='block';function counts(ids){return ['yes','partial','no','unknown'].map(v=>ids.filter(i=>answersState[i]===v).length).join(' / ')}let ids=Array.from({length:30},(_,i)=>i+1);let legacy=ids.slice(0,21).filter(i=>answersState[i]==='yes').length;document.getElementById('result-text').innerHTML='<strong>Observation (25 items):</strong> '+counts(ids.filter(i=>!personal.has(i)))+'<br><strong>Self-reflection (5 items):</strong> '+counts(ids.filter(i=>personal.has(i)))+'<br><small>Yes / Partially / No / Uncertain. These are descriptive counts, not risk probabilities or immunity scores.</small><br><br><strong>Original 2026 satirical threshold:</strong> '+legacy+' affirmative answers among the original 21.<br>'+(legacy>=6?'Congratulations! They are preparing you for a fine war, and the goal is to make you desire it!<br><small>(Because unless many people desire it, it is hard to wage it!)</small>':'The original satirical threshold was not reached.')+'<br><small>This historical threshold is not scientifically validated. Recognition is not proof of susceptibility; low counts are not proof of immunity.</small><br><br>What evidence would change your conclusion?';let fw=document.getElementById('fireworks');fw.style.display=legacy>=6?'block':'none';if(legacy>=6&&first)createFireworks();if(first)r.scrollIntoView({behavior:'smooth'});}
+function resetTest(){answersState={};document.querySelectorAll('.quiz-card').forEach(c=>c.classList.remove('answered'));document.querySelectorAll('#quiz-form button').forEach(b=>b.setAttribute('aria-pressed','false'));document.getElementById('progress').textContent='0 / 30 answered';document.getElementById('progressbar').value=0;document.getElementById('result-container').style.display='none';document.getElementById('fireworks').innerHTML='';document.getElementById('quiz-form').scrollIntoView();}
   function createFireworks() {
     const fw = document.getElementById('fireworks');
     fw.innerHTML = '';
@@ -629,6 +303,5 @@
     }
   }
 </script>
-
 </body>
 </html>
