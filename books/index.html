@@ -88,10 +88,14 @@
     details.stage-box summary::-webkit-details-marker { display: none; }
     details.stage-box summary::after { content: "+"; color: var(--accent); font-size: 22px; font-weight: bold; }
     details.stage-box[open] summary::after { content: "−"; }
-    .stage-books { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
-    .book-item { padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .book-item h4 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
-    .book-item p { margin: 0; font-size: 14px; color: var(--muted); }
+    .stage-books { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+    .book-item { padding: 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .book-top { display: grid; grid-template-columns: 118px 1fr; gap: 16px; align-items: start; }
+    .book-cover { width: 118px; height: 166px; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); background: var(--panel); }
+    .book-subtitle { color: var(--ink); font-size: 14px; font-weight: bold; margin-bottom: 8px; }
+    .book-item h4 { margin: 0 0 4px; font-size: 18px; color: var(--ink); }
+    .book-item p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+    .book-item p:last-child { margin-bottom: 0; }
 
     @media (max-width: 900px) {
       .hero-grid, .split { grid-template-columns: 1fr; }
@@ -101,7 +105,11 @@
       .section { padding: 48px 0; }
       .diagram { max-width: 340px; }
     }
-    @media (max-width: 720px) { .stage-books { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .stage-books { grid-template-columns: 1fr; }
+      .book-top { grid-template-columns: 92px 1fr; }
+      .book-cover { width: 92px; height: 130px; }
+    }
     @media (max-width: 480px) {
       .wrap { padding-inline: 18px; }
       nav { gap: 10px 16px; }
@@ -218,7 +226,7 @@
       <div class="wrap">
         <div class="eyebrow">The Democraticus Library · 24 publications</div>
         <h2>Five stages of intellectual exploration</h2>
-        <p>Click any stage below to expand its books and open the PDFs directly.</p>
+        <p>Click any stage below to expand its books, full descriptions, and PDF links. Extract the embedded images from <code>word/media/</code> inside <code>The_Democraticus_Library_2027.docx</code> into <code>books/covers/01.png</code>–<code>23.png</code>.</p>
 
         <div class="stage-panels">
           <details class="stage-box" id="awakening">
@@ -230,34 +238,65 @@
               </div>
             </summary>
             <div class="stage-books">
-              <div class="book-item">
-                <div>
-                  <h4>01. The Wrong Name</h4>
-                  <p>Why we call democracy what it is not—conceptual entry point introducing the electoral double bind.</p>
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/01.png" alt="01. The Wrong Name cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>01. The Wrong Name</h4>
+                    <div class="book-subtitle">Why We Call Democracy What It Is Not</div>
+                    <p>A concise conceptual investigation into the discrepancy between the meaning of democracy and the institutional reality of contemporary representative systems. The booklet isolates a fundamental question: who actually possesses sovereign power?</p>
+                    <p>It distinguishes representation as a mechanism of delegation from democracy as a system in which citizens retain ultimate authority. It introduces the electoral double bind through which citizens depend on their representatives to modify the rules governing representation itself.</p>
+                    <p>By examining political language and the absence of a permanent institution embodying popular sovereignty, the work challenges readers to distinguish the declared functions of institutions from their actual distribution of power. Its purpose is diagnostic rather than programmatic, providing the conceptual entry point to the entire collection.</p>
+                    <p>Its brevity makes it a useful starting point for readers unfamiliar with the project. The distinction between selecting officeholders and determining the rules of office provides the conceptual vocabulary for the more extensive investigation in Autopsy of Representative Democracy.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/1.The_Wrong_Name_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>02. Out of the Cage</h4>
-                  <p>A practical manual of intellectual self-defense, epistemic audit, and cognitive sovereignty.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/02.png" alt="02. Out of the Cage cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>02. Out of the Cage</h4>
+                    <div class="book-subtitle">How to Unlock Your Mind and Own Your Life</div>
+                    <p>A practical manual of intellectual self-defense, particularly relevant to younger generations. Using the metaphor of a fish unable to perceive its aquarium, it investigates how inherited narratives, social conditioning and institutional environments shape our perception of reality.</p>
+                    <p>The book connects cognitive vulnerabilities, conformity, emotional conditioning and rhetorical fallacies with industrial persuasion, consumer dependency and digital surveillance. It distinguishes intellectual independence from commercially manufactured rebellion and passive cynicism.</p>
+                    <p>Its operational instruments include a seven-question Epistemic Audit, falsification tests, counter-sophistry techniques, digital friction strategies and a tactical survival card. The objective is to develop individual cognitive sovereignty: the ability to examine beliefs, evaluate information independently and make conscious decisions.</p>
+                    <p>Written particularly with readers aged twelve to fifteen in mind, the manual invites young people to question claims without confusing skepticism with automatic rejection. Its exercises encourage readers to test their own assumptions as rigorously as those of advertisers, influencers and authority figures.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/2.Out_of_the_Cage_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>03. The Troy Syndrome</h4>
-                  <p>Deconstructing cognitive warfare, crowd psychology, and manufactured consent.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/03.png" alt="03. The Troy Syndrome cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>03. The Troy Syndrome</h4>
+                    <div class="book-subtitle">Deconstructing the Machinery of Cognitive Warfare and Manufactured Consent</div>
+                    <p>A forensic investigation into the psychological preparation of societies for warfare. The Trojan Horse symbolizes narratives that penetrate public skepticism, while Musil’s Horse represents the degradation of public discourse and the disappearance of existential risks from collective attention.</p>
+                    <p>Beginning with a reinterpretation of the Trojan War and the hypothesis of the Phoenician hippos, the work examines crowd psychology, dehumanization, enemy construction, media omission and the normalization of military escalation.</p>
+                    <p>Its Litmus Protocol proposes a five-phase diagnostic matrix for recognizing the incubation of conflict through observable changes in language and public discourse. Historical comparisons and practices of metacognitive defense help readers preserve independent judgment in polarized information environments.</p>
+                    <p>The emphasis is on recognizing the preparation of consent before a conflict becomes normalized. The proposed diagnostic is an invitation to examine evidence and competing explanations, not a device for treating every disagreement or omission as proof of coordinated manipulation.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/3.The_Troy_Syndrome_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>04. The Conspiracy of the Lazy</h4>
-                  <p>Examining institutional power, social conditioning, and the civic duty of informed individuals.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/04.png" alt="04. The Conspiracy of the Lazy cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>04. The Conspiracy of the Lazy</h4>
+                    <div class="book-subtitle">How the World’s Greenhouse Produces the Flock (And How to Escape the Slaughterhouse)</div>
+                    <p>A provocative manifesto examining the relationship between institutional power, social conditioning and the responsibility of informed individuals. Through metaphors of gardeners and greenhouses, it explores how strategic intervention can transform contingent historical developments into durable institutional arrangements.</p>
+                    <p>The work rejects both an entirely accidental interpretation of history and the assumption of omnipotent centralized control. Its principal target is the observer who recognizes systemic problems and knows of potential alternatives but retreats into comfortable pessimism.</p>
+                    <p>The author challenges the assumption that limited immediate influence justifies withholding constructive ideas from public discussion. Intellectual awareness entails a responsibility to circulate, examine and develop alternatives. The book thus moves from recognizing domination to considering what individuals can do about it.</p>
+                    <p>The distinction between recognizing a problem and contributing to its resolution gives the manifesto its practical direction. It asks readers to consider what can be shared, tested or developed collectively even when they do not possess institutional authority.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/4.The_Conspiracy_of_the_Lazy_2027.pdf">Open PDF</a>
-              </div>
+              </article>
             </div>
           </details>
 
@@ -270,34 +309,70 @@
               </div>
             </summary>
             <div class="stage-books">
-              <div class="book-item">
-                <div>
-                  <h4>05. Autopsy of Representative Democracy</h4>
-                  <p>Foundational forensic examination of power, delegation, and circular sovereignty.</p>
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/05.png" alt="05. Autopsy of Representative Democracy cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>05. Autopsy of Representative Democracy</h4>
+                    <div class="book-subtitle">A Forensic Examination of Power</div>
+                    <p>The foundational investigation of the Democraticus Project examines the discrepancy between the declared principles of representative democracy and its actual institutional architecture. It begins with cognitive biases, conformity and socially accepted narratives before reconstructing the historical evolution of political domination.</p>
+                    <p>Its central contribution is the electoral double bind: citizens nominally recognized as sovereign depend upon their representatives to modify the rules governing delegation of their own power. Through philosophical, historical and comparative legal analysis, the author distinguishes delegation from alienation of sovereignty and examines the absence of independent citizen-controlled institutions.</p>
+                    <p>The work moves from diagnosis to reconstruction through civic assemblies, stratified sortition, electoral reform and citizen-controlled constitutional development. Combining political philosophy, psychology, jurisprudence and satire, it provides the foundation for the project’s subsequent institutional research.</p>
+                    <p>The analysis asks whether an electoral choice can constitute meaningful delegation when citizens cannot independently determine the terms of that delegation. The proposed circular architecture places a permanent citizen institution alongside representative functions, with ultimate constitutional authority remaining with citizens. This distinction supplies the foundation for the subsequent Democraticus model and the broader discipline of Institutional System Engineering.</p>
+                    <p>Originally published in Italian; international English edition, 2027.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/Autopsy_of_Representative_Democracy.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>06. The Alibi Machine</h4>
-                  <p>Historical and institutional investigation into Western imperial hegemony from 1450 to the present.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/06.png" alt="06. The Alibi Machine cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>06. The Alibi Machine</h4>
+                    <div class="book-subtitle">A Forensic Autopsy of Western Imperial Hegemony (1450–Present)</div>
+                    <p>An extensive historical and institutional investigation into the mechanisms through which Western imperial power has justified, organized and perpetuated domination over nearly six centuries. Rather than treating colonialism, exploitation and geopolitical intervention as disconnected episodes, the work examines the recurring relationship between material extraction, juridical authorization, moral justification and institutional impunity.</p>
+                    <p>The investigation traces theological and legal foundations of dispossession, chartered corporations and delegated coercion, the financialization of human beings, and the cultural and philosophical legitimation of imperial expansion. It then examines contemporary geopolitical, financial and informational mechanisms, including sanctions, selective enforcement, debt dependency and mediated public consent.</p>
+                    <p>Its comparative forensic methodology examines discrepancies between declared universal principles and institutional practice. Legal instruments, historical scholarship, archival leads and quantitative frameworks are used to investigate both continuities and ruptures in the architecture of power. The analysis distinguishes documented outcomes from proposed causal mechanisms and functional similarities from claims of direct historical continuity.</p>
+                    <p>Where Autopsy of Representative Democracy examines the internal architecture of political sovereignty, The Alibi Machine examines the international architecture of domination and accountability. It asks how institutions can preserve asymmetrical power while transforming the language through which that power is justified.</p>
+                    <p>The contemporary investigation extends the historical question of justification into the operation of international institutions: how are coercive practices reconciled with professed commitments to universal rights? The book treats the alibi as an institutional mechanism to be investigated, rather than assuming that every stated justification is necessarily false.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/6.The_Alibi_Machine.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>07. The Monetary Cage</h4>
-                  <p>Currency, sovereign debt, and how accumulated wealth converts into institutional domination.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/07.png" alt="07. The Monetary Cage cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>07. The Monetary Cage</h4>
+                    <div class="book-subtitle">Currency, Finance and the Architecture of Domination</div>
+                    <p>A historical, economic and institutional investigation of money as both an instrument of collective cooperation and a potential architecture of domination.</p>
+                    <p>Beginning with ancient credit systems, the book examines monetary sovereignty, commercial banking, sovereign debt, financial dependency, unequal exchange and the transformation of accumulated wealth into institutional power.</p>
+                    <p>Its theoretical contributions include Social Spielraum, the Opening Shears of Institutional Agency, the Domination Conversion Cycle, the Non-Alienation Principle and the Domination–Prosperity Divergence Hypothesis.</p>
+                    <p>The Double Dividend of Cooperation explores how reducing the costs of domination could release productive and creative potential. The investigation reconnects financial architecture with constituent sovereignty: citizens’ authority to determine the rules governing collective resources.</p>
+                    <p>The central distinction is between real resources, the purchasing power required to mobilize them, and the authority to determine the rules of allocation. The Social Spielraum Gap distinguishes potential collective capacity from capacity accessible under existing institutions. Historical cases and modern monetary arrangements are examined alongside the arguments of economists from competing schools.</p>
+                    <p>The book distinguishes productive enterprise from extraction and from the conversion of wealth into control over others. Its diagnostic diagrams, balance-sheet examples, constitutional tests, glossary and research annexes connect financial analysis to practical institutional evaluation. Together with The Alibi Machine and The Right to Reality, it examines the material, political and informational dimensions of domination.</p>
+                    <p>Original language: English, 2027.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/7.The_Monetary_Cage_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>08. The Right to Reality</h4>
-                  <p>Manifesto of epistemic disarmament proposing a Fourth Epistemic Power.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/08.png" alt="08. The Right to Reality cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>08. The Right to Reality</h4>
+                    <div class="book-subtitle">A Manifesto of Epistemic Disarmament for Global Primates</div>
+                    <p>A philosophical, juridical and institutional manifesto proposing access to undistorted reality as a fundamental human right. Its concept of the invisible tax of deception describes the economic, psychological, social and ecological costs of institutionalized misinformation and concealed interests.</p>
+                    <p>The investigation connects cognitive limitations with regulatory capture, pseudoscience, intellectual complicity and institutional mistrust. Its constructive contribution is a proposed Fourth Epistemic Power incorporating open science, transparency and declassification, citizen epistemic juries and thermodynamic impact assessments.</p>
+                    <p>Operational appendices include verification procedures, a model constitutional amendment and guidance to empirical archives. The book establishes the epistemic foundations of sovereignty: meaningful collective self-determination requires reliable information and institutions capable of correcting error.</p>
+                    <p>The proposed right is not a claim that an institution can guarantee absolute truth. It is a demand for conditions under which claims can be examined, errors corrected and conflicts of interest exposed. The Fourth Epistemic Power is presented as an institutional proposal requiring safeguards against becoming a new authority over permissible beliefs.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/8.The_Right_to_Reality_2027.pdf">Open PDF</a>
-              </div>
+              </article>
             </div>
           </details>
 
@@ -310,27 +385,54 @@
               </div>
             </summary>
             <div class="stage-books">
-              <div class="book-item">
-                <div>
-                  <h4>09. Architectures of Democracy</h4>
-                  <p>Comparative history and theory of sortition, assemblies, and circular citizen power.</p>
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/09.png" alt="09. Architectures of Democracy cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>09. Architectures of Democracy</h4>
+                    <div class="book-subtitle">History, Theory, and Institutional Models of Citizen Power</div>
+                    <p>A historical and comparative investigation of democracy as a problem of institutional architecture. Beginning with the iron law of oligarchy and the problem of political scale, it examines ancient Athens, sortition, accountability and the emergence of professional political elites.</p>
+                    <p>Contemporary alternatives include deliberative democracy, citizens’ assemblies, liquid democracy, futarchy and epistocracy. Cybernetics, institutional economics and complexity science provide additional perspectives on governance as a system for processing information, preferences and feedback.</p>
+                    <p>The distinction between delegated and operational sovereignty informs a comparison of pyramidal and circular architectures of power. Comparative tables and institutional diagrams position Democraticus within the wider landscape of democratic innovation and establish a bridge toward Institutional System Engineering.</p>
+                    <p>The comparative approach treats democratic models as architectures with different mechanisms for participation, representation, oversight and correction. Readers can examine their trade-offs rather than assuming that a familiar institutional label establishes democratic legitimacy. The work prepares the transition from comparative political theory to systematic institutional design.</p>
+                    <p>Originally published in Italian; expanded English edition, 2027.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/9.Architectures_of_Democracy.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>10. The Democraticus 2.1 Model</h4>
-                  <p>Blueprint combining permanent civic assemblies, referendums, and the Empty Seats Rule.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/10.png" alt="10. The Democraticus 2.1 Model cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>10. The Democraticus 2.1 Model</h4>
+                    <div class="book-subtitle">Reconstructing Democratic Sovereignty for the 21st Century</div>
+                    <p>A comprehensive institutional blueprint for transforming representative governance into continuous, operational citizen sovereignty. Rather than abolishing representative institutions, the model integrates them into a circular architecture in which citizens retain control over the rules governing the exercise and delegation of political power.</p>
+                    <p>Its design combines permanent civic participation platforms, independent citizens’ assemblies selected through stratified sortition, electoral reform, collegial government and constitutional referendums. The electoral architecture distinguishes affirmatively delegated power from undelegated power, represented through empty seats, and includes a demarchic option through which voters can choose randomly selected citizens.</p>
+                    <p>The work also examines artificial intelligence as democratic infrastructure, information integrity, ecological responsibility and safeguards against institutional capture. Draft constitutional and electoral provisions, civic platform protocols, comparative matrices and testing criteria translate the proposal into an examinable institutional prototype.</p>
+                    <p>Democraticus 2.1 is deliberately transitional and revisable. Its objective is to establish conditions under which citizens themselves can evaluate and redesign governance, rather than to impose a definitive constitutional destination.</p>
+                    <p>The Empty Seats Rule is intended to make the absence of electoral delegation visible in the composition of representative bodies. The model also separates ordinary delegated administration from the citizens’ authority to revise the constitutional and electoral framework. Its provisions are proposals for public examination rather than claims about existing law.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/10.The_Democraticus_2.1_Model_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>11. Institutional Systems Engineering</h4>
-                  <p>Interdisciplinary methodology for reverse-engineering, evaluating, and redesigning governance.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/11.png" alt="11. Institutional System Engineering cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>11. Institutional System Engineering</h4>
+                    <div class="book-subtitle">Engineering Governance for a Self-Designing Civilization</div>
+                    <p>A comprehensive interdisciplinary treatise proposing the foundations of a discipline dedicated to analyzing, evaluating, designing and continuously improving the institutional architectures through which societies govern themselves.</p>
+                    <p>The work begins with institutional reverse engineering: reconstructing how governance systems operate rather than accepting official descriptions as adequate accounts of their functioning. Historical investigations from ancient legal systems to modern constitutionalism examine constituent power, institutional authority and political legitimacy.</p>
+                    <p>Drawing on constitutional law, systems engineering, cybernetics, institutional economics and collective intelligence, the author develops methodological instruments for evaluating institutional performance, identifying conflicts of interest and detecting barriers to self-correction. The work addresses responsible experimentation, stability without stagnation, empirical evaluation and the ethics of institutional design.</p>
+                    <p>Its central distinction is between designing a governance system and developing a civilization capable of designing its own governance systems. Citizens must remain the authors of institutional evolution rather than transfer constituent authority to a new technocratic elite.</p>
+                    <p>Where Democraticus offers a concrete prototype, Institutional System Engineering proposes the methodology through which that prototype and its successors can be evaluated, redesigned or superseded.</p>
+                    <p>The engineering perspective makes institutional failure a subject of diagnosis rather than merely a reason to replace officeholders. It asks how feedback, incentives, authority and correction mechanisms can be designed so that societies retain the ability to learn from institutional performance without surrendering their sovereignty to specialists.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/11.Institutional_Systems_Engineering.pdf">Open PDF</a>
-              </div>
+              </article>
             </div>
           </details>
 
@@ -343,48 +445,97 @@
               </div>
             </summary>
             <div class="stage-books">
-              <div class="book-item">
-                <div>
-                  <h4>12. The Irreducible Minority Hypothesis</h4>
-                  <p>The science of dissent, conformity, tipping points, and peaceful social change.</p>
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/12.png" alt="12. The Irreducible Minority Hypothesis cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>12. The Irreducible Minority Hypothesis</h4>
+                    <div class="book-subtitle">The Science of Dissent, Conformity and Social Change</div>
+                    <p>An interdisciplinary investigation into the limitations of centralized social control and the role of non-conforming minorities in collective adaptation. Drawing on evolutionary biology, social psychology, network science and systems theory, it challenges the assumption that absolute consensus is an optimal social condition.</p>
+                    <p>The work examines the explore–exploit trade-off, conformity, obedience, minority influence, preference falsification and nonlinear social tipping points. It explores evidence that committed minorities can, under certain conditions, initiate disproportionately large changes in collective behavior.</p>
+                    <p>Its proposal for structural uncoupling emphasizes developing alternative arrangements rather than indefinitely opposing existing structures. Dissent is treated as a collective sensory and corrective mechanism. The book explains why the absence of an initial majority need not prevent peaceful institutional innovation.</p>
+                    <p>The hypothesis distinguishes independence of judgment from the correctness of a particular belief: dissent can be adaptive or regressive. Its significance lies in preserving the possibility of testing alternatives and correcting collective errors, not in assuming that minorities are inherently right or that a universal numerical threshold guarantees change.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/12.The_Irreducible_Minority_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>13. Domination ON/OFF</h4>
-                  <p>Operational manual on how systems of control persist and how to switch to autonomy.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/13.png" alt="13. Domination ON/OFF cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>13. Domination ON/OFF</h4>
+                    <div class="book-subtitle">How Systems of Control Take Hold, How They Persist, and How to Switch to Autonomy</div>
+                    <p>A comprehensive forensic and operational manual investigating how structures of domination are constructed, maintained, reproduced and peacefully transformed. It treats domination as an identifiable configuration of authority, dependency, resource control and restricted contestability rather than an immutable condition.</p>
+                    <p>Four volumes examine the anatomy of capture, secular institutional analogues, engineering blueprints for transition and the self-correcting commonwealth. The Mirror Method shifts attention from beliefs themselves to the mechanisms through which beliefs and authority are acquired, reinforced and protected. By examining unfamiliar institutions first, readers develop the capacity to recognize comparable patterns in their own environments without being instructed what to believe.</p>
+                    <p>Eight practical and satirical field guides complement the theoretical investigation. A twenty-switch diagnostic checklist, verification worksheets and a five-axis framework address epistemic, psychological, material and relational autonomy alongside institutional agency. Individual and collective pathways emphasize voluntary participation, independent verification, reversible experimentation and peaceful transformation.</p>
+                    <p>A fundamental safeguard governs the methodology: emancipatory movements must remain subject to the same scrutiny as the institutions they seek to transform. The objective is not simply to replace those exercising power, but to transform the conditions that allow power to become domination.</p>
+                    <p>The practical orientation makes the work suitable for individuals and groups examining their own environments. Its safeguards emphasize that the capacity to leave, disagree, verify and revise arrangements must survive the transition itself.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/13.Domination_ON_OFF.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>14. The Voter's Guide</h4>
-                  <p>How to use elections, electoral reform, and the Empty Seats Rule to reclaim sovereignty.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/14.png" alt="14. The Voter’s Guide cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>14. The Voter’s Guide</h4>
+                    <div class="book-subtitle">How to Use Elections to Start a Revolution</div>
+                    <p>An accessible international guide to the distinction between voting and citizen sovereignty. It examines the electoral double bind: citizens may choose among available candidates, yet lack effective authority over the rules of delegation, while refusal does not prevent the allocation of legislative power.</p>
+                    <p>Two foundational axioms guide the proposed reform: citizens must draft and approve electoral rules, and undelegated electoral power must remain unallocated. The Empty Seats Rule translates abstentions, blank ballots and invalid ballots into proportional vacancies. Proposed validity thresholds, transitional safeguards and accountability mechanisms illustrate how the principles could operate.</p>
+                    <p>Comparative institutional examples, illustrations, practical audits and a critical collection of democratic aphorisms connect diagnosis with action. The guide distinguishes politics from metapolitics and outlines peaceful, citizen-led institutional reform rather than claiming that abstention alone changes existing electoral outcomes.</p>
+                    <p>The guide invites readers to examine the electoral law as the object of reform, rather than treating the selection of candidates as the only available political question. Its international perspective distinguishes historical precedents from proposed mechanisms and encourages citizens to assess the rules applicable in their own country.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/14.The_Voter%27s_Guide_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>15. Sovereign Citizens</h4>
-                  <p>Model citizen constitution, electoral code, and peaceful transition procedures.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/15.png" alt="15. Sovereign Citizens cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>15. Sovereign Citizens</h4>
+                    <div class="book-subtitle">From Protest to Sovereignty</div>
+                    <p>An international practical framework for citizen-led constitutional and electoral reform. It combines a model citizen constitution, electoral code and permanent civic assembly statute with national adaptation worksheets, institutional stress tests and peaceful transition procedures. The proposals are intended for critical examination and local adaptation, not adoption as an authoritative doctrine.</p>
+                    <p>The central transition is from asking existing authorities for concessions to developing citizen-controlled procedures for determining the rules of governance. The model texts are working instruments for public deliberation: citizens can examine their provisions, propose alternatives and test the consequences before considering adoption.</p>
+                    <p>National adaptation is essential because legislatures, constitutional amendment procedures and electoral systems differ. Unicameral and bicameral arrangements require distinct treatment, including the powers, selection methods and renewal cycles of upper chambers. The proposed Empty Seats Rule and civic assembly must therefore be assessed within each institutional setting.</p>
+                    <p>The book connects the diagnosis of the electoral double bind with a practical, peaceful route toward constituent sovereignty. It is intended for civic groups seeking to organize a sustained constitutional project rather than a temporary protest campaign.</p>
+                    <p>Original language: English, 2027.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/15.Sovereign_Citizens_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>16. The Democraticus 2.1 Strategic Compendium</h4>
-                  <p>Illustrated manual linking the Democraticus 2.1 model with civic organization and reform.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/16.png" alt="16. The Democraticus 2.1 Strategic Compendium cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>16. The Democraticus 2.1 Strategic Compendium</h4>
+                    <div class="book-subtitle">Institutional Guerrilla and Systemic Counter-Engineering</div>
+                    <p>An illustrated strategic manual connecting the diagnosis of representative institutions with the peaceful construction of citizen-controlled constitutional arrangements. It examines the electoral Double Bind, the Empty Seat Rule and the inalienability of individual sovereignty.</p>
+                    <p>The Compendium explains the permanent Civic Assembly and the National Constituent Assembly, which remains dormant between constitutional and electoral reform procedures. It connects institutional design with civic organization, public communication and constitutional transition.</p>
+                    <p>Satirical illustrations, seven constitutional axioms and seven practical annexes support critical examination, transparent organization and accountable institutional reform. The work bridges the Democraticus 2.1 Model and its practical implementation.</p>
+                    <p>The strategic focus is on changing the rules under which political competition occurs, rather than merely winning a position within an unchanged system. The practical annexes are intended to support civic initiatives while keeping their organization and proposals open to public scrutiny.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/16.The_Democraticus_2.1_Strategic_Compendium_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>17. Democracy Sized for Children (and Adults)</h4>
-                  <p>A progressive curriculum for civic knowledge, critical thinking, and democratic participation.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/17.png" alt="17. Democracy Sized for Children (and Adults) cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>17. Democracy Sized for Children (and Adults)</h4>
+                    <div class="book-subtitle">A Progressive Curriculum for Civic Knowledge, Critical Thinking and Democratic Participation</div>
+                    <p>An educational manual proposing a progressive curriculum from Kindergarten to University and lifelong learning. Drawing on cognitive development, moral psychology and socio-emotional education, it adapts democratic learning to different developmental stages.</p>
+                    <p>The pathway progresses from empathy, cooperation, shared rules and collective responsibility to critical thinking, information verification, deliberation, institutional literacy and civic participation. Educational environments become laboratories of democratic coexistence rather than places for memorizing constitutional provisions.</p>
+                    <p>Practical activities, learning objectives, assessment rubrics and inclusive adaptations accompany each stage. Although its regulatory references include the Italian educational system, its pedagogical architecture is internationally adaptable. The manual develops the human capacities necessary to operate and continuously improve democratic institutions.</p>
+                    <p>The curriculum treats democratic competence as something developed through repeated practice. Learning to listen, justify a claim, revise a decision and share responsibility prepares participants for later institutional roles. Its progressive structure allows educators to adapt the activities to the maturity and needs of learners.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/17.Democracy_Sized_for_Children_(and_Adults)_2027.pdf">Open PDF</a>
-              </div>
+              </article>
             </div>
           </details>
 
@@ -397,55 +548,107 @@
               </div>
             </summary>
             <div class="stage-books">
-              <div class="book-item">
-                <div>
-                  <h4>18. A Modest Proposal to Humanity</h4>
-                  <p>Philosophical inquiry challenging exceptionalism and establishing ethical boundaries against subjugation.</p>
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/18.png" alt="18. A Modest Proposal to Humanity cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>18. A Modest Proposal to Humanity</h4>
+                    <p>An accessible philosophical and educational work examining how collective identity can become a justification for superiority, exclusion and domination. Beginning with questions a twelve-year-old could formulate, it contrasts inherited narratives of exceptionalism with scientific knowledge of human reproduction, genetics and common ancestry.</p>
+                    <p>The investigation considers religious exceptionalism, racial supremacism, radical nationalism, totalitarian ideologies and technocratic dogmatism, focusing on mechanisms through which claims of absolute authority legitimize unequal treatment.</p>
+                    <p>Its constructive proposal establishes a universal ethical boundary: individuals remain free to hold personal beliefs, but no religious, ideological, national or scientific authority should confer an entitlement to subjugate others. Accessible language encourages intergenerational dialogue and independent ethical reasoning. Institutional transformation must be accompanied by a reconsideration of the assumptions that historically justified domination.</p>
+                    <p>The ethical argument invites readers to apply the same standards of treatment to themselves and to people outside their own group. It provides a basis for discussing the difference between freedom of belief and a claimed entitlement to impose beliefs or unequal status on others.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/18.A_modest_proposal_to_humanity_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>19. Abstract Principles for a Fair and Sustainable Society</h4>
-                  <p>A deliberative guide for civic assemblies on dignity, stewardship, and temporal equity.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/19.png" alt="19. Abstract Principles for a Fair and Sustainable Society cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>19. Abstract Principles for a Fair and Sustainable Society</h4>
+                    <div class="book-subtitle">A Deliberative Guide for Future Civic Assemblies</div>
+                    <p>A philosophical and deliberative framework designed to assist sovereign citizens in addressing ethical, economic and ecological questions. Rather than prescribing a predetermined socioeconomic system, it establishes principles of dignity, non-domination, temporal equity, collective flourishing and intergenerational responsibility.</p>
+                    <p>The work reconsiders labor as regenerative contribution, property as temporary stewardship, wealth as social co-creation and enterprise as a potential catalyst for collective development. It recognizes socially valuable activities often invisible in market accounting, including care, philosophical inquiry and civic innovation.</p>
+                    <p>Criteria for deliberating on monopolistic extraction, technological innovation, property, basic income and wealth distribution are accompanied by a transition methodology emphasizing experimentation and feedback. The publication offers a compass for collective deliberation, not a destination imposed by the author.</p>
+                    <p>The deliberative framework is particularly relevant to assemblies considering reforms whose consequences extend beyond an electoral term. It encourages examination of who benefits, who bears costs and whether the proposed arrangements preserve future generations’ capacity to make their own choices.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/19.Abstract_Principles_for_a_fair_and_sustainable_Society.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>20. Charter of the Rights of Life on Earth</h4>
-                  <p>Universal declaration recognizing the intrinsic value of life across 23 articles.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/20.png" alt="20. Charter of the Rights of Life on Earth cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>20. Charter of the Rights of Life on Earth</h4>
+                    <div class="book-subtitle">Universal Declaration of the Rights of Life on Earth</div>
+                    <p>A universal ethical declaration recognizing the intrinsic value of life independently of its usefulness to human beings. It challenges anthropocentric assumptions of planetary ownership and establishes ecological responsibility as a consequence of humanity’s capacity to transform its environment.</p>
+                    <p>Its 23 articles address biodiversity, human duties, demographic responsibility, settlement architecture, economic activity, technological development, epistemic integrity and intergenerational justice. Proposals include recognizing ecosystems as legal subjects, protecting biodiversity and preserving the regenerative capacity of the planet.</p>
+                    <p>The Charter emphasizes the heightened responsibilities of those exercising political, economic and informational power, rejects coercive demographic measures and advocates peaceful resistance to violations of its principles. Conceived as a voluntary universal commitment, it establishes ethical boundaries for a self-governing civilization.</p>
+                    <p>The declaration extends the question of responsibility beyond relations among human beings. It asks how the exercise of human power can be reconciled with the conditions necessary for other forms of life to flourish, providing the ethical foundation for the accompanying Implementation Manual.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/20.Charter_of_the_Rights_of_Life_on_Earth.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>21. Implementation Manual</h4>
-                  <p>Companion guide translating the Charter into measurable objectives and ecological governance.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/21.png" alt="21. Implementation Manual for the Charter of the Rights of Life on Earth cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>21. Implementation Manual for the Charter of the Rights of Life on Earth</h4>
+                    <div class="book-subtitle">From Shared Values to Global Action</div>
+                    <p>A practical companion translating the Charter’s ethical principles into measurable objectives, participatory governance mechanisms and progressively implementable policies. Its operational principles include interspecies and intergenerational justice, non-coercion, contextual adaptability, inclusivity, scientific monitoring and ecological subsidiarity.</p>
+                    <p>The manual combines environmental indicators with a proposed Simplified Local Vitality Index. Policies address settlement planning, ecological taxation, open knowledge, technological dividends and reduced working hours, recognizing human lifetime as a resource not reducible to market value.</p>
+                    <p>Citizens’ assemblies, ecological observatories and Defenders of Life form part of the proposed governance architecture. A ten-year transition framework, voluntary certification and operational appendices connect ecological responsibility with institutional and economic innovation. Co-authored with Lux Scalca.</p>
+                    <p>The distinction between ethical commitment and operational performance is central: measurable indicators and periodic evaluation allow communities to examine whether their policies actually improve ecological conditions. The manual provides a bridge from the universal principles of the Charter to locally adaptable action.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/21.Implementation_Manual_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>22. The Green Book</h4>
-                  <p>Practical manual for regenerative communities, soil restoration, and rainwater management.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/22.png" alt="22. The Green Book cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>22. The Green Book</h4>
+                    <div class="book-subtitle">A Practical Manual for Regenerative Communities</div>
+                    <p>An international practical manual for transforming existing settlements into healthier, more resilient and regenerative communities. Beginning with a territorial passport, it adapts ecological planning to local climates, soils, water resources, biodiversity and institutional conditions.</p>
+                    <p>The work integrates soil restoration, rainwater management, urban forestry, plant health, food production, accessible public spaces, circular resource use and appropriate technologies. Citizen participation, transparent financing and shared maintenance connect ecological objectives with practical community governance.</p>
+                    <p>An illustrated botanical and plant-health atlas, operational forms and monitoring tools support the transition from observation to project design, implementation and evaluation. Regional validation and professional assessment remain essential where interventions require specialist competence.</p>
+                    <p>The manual translates collective responsibility into local action, linking ecological restoration, climate resilience and local self-sufficiency with the capacity of citizens to improve their shared habitat. International English Edition, 2027.</p>
+                    <p>The territorial passport and regional adaptation approach prevent the manual from assuming that a single planting or water-management strategy is suitable everywhere. The atlas and forms are intended to help communities organize observations, prioritize interventions and maintain projects over time, rather than simply produce a list of desirable improvements.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/22.The_Green_Book.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>23. The Metacognitive Species</h4>
-                  <p>Systemic treatise on information pollution, collective error-correction, and metacognitive sovereignty.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <img class="book-cover" src="books/covers/23.png" alt="23. The Metacognitive Species cover" onerror="this.style.display='none'">
+                  <div>
+                    <h4>23. The Metacognitive Species</h4>
+                    <div class="book-subtitle">From Information Pollution to Metacognitive Sovereignty</div>
+                    <p>A philosophical and systemic treatise examining the cognitive, institutional and technological transformation required for humanity to become a mature, self-governing planetary civilization. It challenges an exclusively energetic interpretation of the Kardashev scale, arguing that technological advancement must be accompanied by collective capacities to perceive reality, correct errors and govern power.</p>
+                    <p>The work examines the transition from physical coercion to epistemic capture and the effects of information pollution on collective feedback. Its proposed five-axis matrix of social maturity evaluates Epistemic Transparency, Cognitive Autonomy, Power Sublimation, Energy Mastery and Pedagogical Immunity through graduated diagnostic criteria.</p>
+                    <p>Cybernetics, thermodynamic accounting, distributed sortition, educational transformation and proposed legal recognition of systemic epistemic fraud are integrated into a broader framework. The treatise explores peaceful parallel institutional development through the Irreducible Minority Hypothesis and Democraticus, alongside a civilizational roadmap toward 2300.</p>
+                    <p>Homo Metacognitivus represents the proposed emergence of a species capable of collectively examining and redesigning the mechanisms through which it thinks, decides and governs. The book synthesizes the library’s investigations into domination, truth, sovereignty, institutional engineering, education and planetary responsibility.</p>
+                    <p>The work brings together the collection’s concerns with institutional design, cognitive emancipation and ecological responsibility. Its central challenge is whether humanity can develop collective mechanisms for detecting its own errors and redirecting its technological capacity toward shared flourishing. The proposed maturity framework is a diagnostic instrument, not an empirically established ranking of civilizations.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/23.The_Metacognitive_Species_2027.pdf">Open PDF</a>
-              </div>
-              <div class="book-item">
-                <div>
-                  <h4>24. The Migration Equation</h4>
-                  <p>Investigation into migration causes, historical responsibility, protection, and cooperation.</p>
+              </article>
+
+              <article class="book-item">
+                <div class="book-top">
+                  <div>
+                    <h4>24. The Migration Equation</h4>
+                    <div class="book-subtitle">From Historical Responsibility to a New Architecture of Human Mobility</div>
+                    <p>An Institutional System Engineering investigation into the causes of migration, causal responsibility, humanitarian protection, reciprocal civic responsibilities, structured integration and international cooperation. Its objective is the freedom to migrate and the meaningful possibility of remaining in one’s homeland.</p>
+                  </div>
                 </div>
                 <a class="textlink" href="books/24.The_Migration_Equation.pdf">Open PDF</a>
-              </div>
+              </article>
             </div>
           </details>
         </div>
