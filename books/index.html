@@ -3,10 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Books — Democraticus Library</title>
-  <meta name="description" content="Browse all 24 publications of the Democraticus Library, plus translated and regional editions.">
+  <title>Democraticus — From Cognitive Emancipation to Civilizational Self-Design</title>
+  <meta name="description" content="An independent, open research project exploring citizen sovereignty, cognitive autonomy, institutional engineering and democratic self-design. Explore 24 freely available publications and the Democraticus 2.1 model.">
   <meta name="theme-color" content="#101113">
-  <link rel="canonical" href="https://democraticus.org/books/">
+  <link rel="canonical" href="https://democraticus.org/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Democraticus",
+    "url": "https://democraticus.org/",
+    "description": "Open research on citizen sovereignty and institutional self-design.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Democraticus",
+      "url": "https://democraticus.org/"
+    }
+  }
+  </script>
+  <script>
+    window.gtranslateSettings = {
+      default_language: 'en',
+      native_language_names: true,
+      detect_browser_language: true,
+      languages: ['en','fr','it','es','de','pt','el','ne','nl','is','no','sv','da','fi','bg'],
+      wrapper_selector: '.gtranslate_wrapper'
+    };
+  </script>
+  <script src="https://cdn.gtranslate.net/widgets/latest/dwf.js" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -21,7 +45,7 @@
     html { scroll-behavior: smooth; scroll-padding-top: 110px; }
     body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 Arial, sans-serif; }
     a { color: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
     .wrap { max-width: 1180px; margin: auto; padding: 0 28px; }
     .top { border-bottom: 1px solid var(--line); background: #101113; position: sticky; top: 0; z-index: 5; }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-block: 18px; }
@@ -30,40 +54,71 @@
     nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
     nav a { text-decoration: none; color: var(--muted); }
     nav a:hover, nav a[aria-current] { color: var(--accent); }
-    .head { padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+    .gtranslate_wrapper { font-size: 14px; }
+    .hero { padding: 90px 0 72px; border-bottom: 1px solid var(--line); background: radial-gradient(ellipse at 85% 30%, #352124 0, transparent 50%); }
+    .hero-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; }
     .eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); font-weight: bold; }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { font: normal clamp(36px, 5vw, 58px)/1.1 Georgia, serif; margin: 12px 0 14px; }
-    h2 { font: normal clamp(26px, 3.2vw, 36px)/1.2 Georgia, serif; margin: 0 0 18px; }
+    h1 { font: normal clamp(42px, 6vw, 76px)/1.06 Georgia, serif; letter-spacing: -.035em; margin: 20px 0 26px; }
+    h2 { font: normal clamp(30px, 4vw, 46px)/1.15 Georgia, serif; margin: 14px 0 24px; }
+    h3 { font-size: 21px; line-height: 1.3; }
     p { color: var(--muted); }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; align-items: center; }
-    .search { flex: 1 1 260px; padding: 11px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 15px; }
-    .filter { padding: 10px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }
-    .filter[aria-pressed="true"], .filter:hover { border-color: var(--accent); color: var(--ink); background: #2a1d1f; }
-    .stage { padding: 48px 0; border-bottom: 1px solid var(--line); }
-    .books-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .book { display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
-    .book .num { color: var(--accent); font-size: 12px; font-weight: bold; letter-spacing: .12em; }
-    .book h3 { font-size: 20px; margin: 6px 0 8px; }
-    .book p { font-size: 15px; margin-bottom: 0; }
-    .book-links { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: 14px; }
-    .btn-pdf { display: inline-block; text-decoration: none; padding: 9px 14px; border-radius: 5px; background: #a83236; color: #fff; font-weight: bold; }
-    .btn-pdf:hover { background: #c23c41; }
-    .file-note { color: var(--muted); font-size: 12px; word-break: break-all; }
-    .editions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .edition { display: block; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; font-size: 14px; }
-    .edition:hover { border-color: var(--accent); color: var(--accent); }
+    .lead { font-size: 21px; max-width: 650px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .btn { display: inline-block; text-decoration: none; padding: 12px 20px; border: 1px solid var(--line); border-radius: 5px; font-weight: bold; font-size: 15px; }
+    .primary { background: #a83236; border-color: #a83236; color: white; }
+    .btn:hover { border-color: var(--accent); background: #382326; }
+    .diagram { width: 100%; max-width: 460px; margin: auto; display: block; }
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { display: block; padding: 26px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+    .card p:last-child { margin-bottom: 0; }
+    .number { color: var(--accent); font-size: 13px; font-weight: bold; letter-spacing: .1em; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; }
+    .textlink { color: var(--accent); text-underline-offset: 4px; }
+    .quote { border-left: 3px solid var(--accent); padding-left: 24px; font: normal 28px/1.4 Georgia, serif; color: var(--ink); }
     footer { padding: 40px 0; color: var(--muted); font-size: 14px; }
-    @media (max-width: 820px) { .books-grid, .editions { grid-template-columns: 1fr; } }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 12px; top: 12px; background: #fff; color: #000; z-index: 10; padding: 10px; }
+
+    .stage-panels { margin-top: 18px; }
+    details.stage-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin-bottom: 12px; }
+    details.stage-box[open] { border-color: var(--accent); }
+    details.stage-box summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    details.stage-box summary::-webkit-details-marker { display: none; }
+    details.stage-box summary::after { content: "+"; color: var(--accent); font-size: 22px; font-weight: bold; }
+    details.stage-box[open] summary::after { content: "−"; }
+    .stage-books { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+    .book-item { padding: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+    .book-item h4 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+    .book-item p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .top { position: static; }
+      .hero { padding: 55px 0; }
+      .section { padding: 48px 0; }
+      .diagram { max-width: 340px; }
+    }
+    @media (max-width: 720px) { .stage-books { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) {
+      .wrap { padding-inline: 18px; }
+      nav { gap: 10px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="wrap nav">
       <a class="brand" href="/">Democraticus<span>.</span></a>
       <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/books/" aria-current="page">Books</a>
+        <a href="/" aria-current="page">Home</a>
+        <a href="books/">Books</a>
         <a href="/articles/">Articles</a>
         <a href="/simulator/">Simulator</a>
         <a href="/assemblies/">Assemblies</a>
@@ -72,220 +127,386 @@
         <a href="/about-you/">About You</a>
         <a href="/about/">About us</a>
       </nav>
+      <div class="gtranslate_wrapper"></div>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="head">
-      <div class="eyebrow">Open Library · 24 Publications</div>
-      <h1>The Democraticus Library</h1>
-      <p>Every publication is freely available to read, download, criticize, and adapt under Creative Commons BY-SA 4.0.</p>
-      <div class="controls" role="region" aria-label="Filter books">
-        <input id="book-search" class="search" type="search" placeholder="Search by title, topic, or number (e.g. sortition, monetary, 10)...">
-        <button class="filter" type="button" data-stage="all" aria-pressed="true">All (24)</button>
-        <button class="filter" type="button" data-stage="awakening" aria-pressed="false">I. Awakening</button>
-        <button class="filter" type="button" data-stage="diagnosis" aria-pressed="false">II. Diagnosis</button>
-        <button class="filter" type="button" data-stage="reconstruction" aria-pressed="false">III. Reconstruction</button>
-        <button class="filter" type="button" data-stage="transformation" aria-pressed="false">IV. Transformation</button>
-        <button class="filter" type="button" data-stage="maturity" aria-pressed="false">V. Maturity</button>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Independent research · Open library · 2027</div>
+          <h1>From cognitive emancipation to civilizational self-design.</h1>
+          <p class="lead">Understanding the systems that govern us. Recovering the capacity to govern ourselves. Designing institutions that remain under citizen control.</p>
+          <div class="actions">
+            <a class="btn primary" href="#library">Explore the 24 publications</a>
+            <a class="btn" href="#model">Discover the model</a>
+          </div>
+        </div>
+        <svg class="diagram" viewBox="0 0 440 440" role="img" aria-labelledby="diagram-title">
+          <title id="diagram-title">Circular sovereignty: citizens retain authority over civic and representative institutions through continuous feedback.</title>
+          <circle cx="220" cy="220" r="175" fill="none" stroke="#70464a" stroke-width="1" stroke-dasharray="4 7"/>
+          <circle cx="220" cy="220" r="122" fill="#191b1e" stroke="#f08079" stroke-width="1.5"/>
+          <g fill="none" stroke="#f08079" stroke-width="2">
+            <path d="M220 77 A143 143 0 0 1 363 220"/>
+            <path d="M363 220 A143 143 0 0 1 220 363"/>
+            <path d="M220 363 A143 143 0 0 1 77 220"/>
+            <path d="M77 220 A143 143 0 0 1 220 77"/>
+          </g>
+          <g fill="#f08079">
+            <path d="M356 207l7 16 7-16z"/>
+            <path d="M233 356l-16 7 16 7z"/>
+            <path d="M70 233l7-16 7 16z"/>
+            <path d="M207 70l16 7-16 7z"/>
+          </g>
+          <g font-family="Arial" text-anchor="middle" fill="#f5f2ed">
+            <text x="220" y="208" font-size="28" font-weight="bold">CITIZENS</text>
+            <text x="220" y="235" font-size="15" fill="#b9b9bd">Constituent sovereignty</text>
+            <text x="220" y="37" font-size="14">Civic platform</text>
+            <text x="220" y="405" font-size="14">Referendums &amp; correction</text>
+            <text x="220" y="125" font-size="13" fill="#f08079">Civic assembly</text>
+            <text x="220" y="319" font-size="13" fill="#f08079">Representative institutions</text>
+          </g>
+        </svg>
       </div>
     </section>
 
-    <section class="stage" id="awakening" data-stage-section="awakening">
-      <div class="eyebrow">Stage I · 01–04</div>
-      <h2>Awakening</h2>
-      <div class="books-grid">
-        <article class="book" data-search="01 the wrong name democracy representation electoral double bind">
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">The fundamental question</div>
+        <h2>Who determines the rules of power?</h2>
+        <div class="split">
+          <p class="quote">Choosing representatives is not the same as retaining sovereignty over representation.</p>
           <div>
-            <div class="num">01 / AWAKENING</div>
-            <h3>The Wrong Name</h3>
-            <p>A concise conceptual investigation into the gap between the meaning of democracy and representative systems, introducing the electoral double bind.</p>
+            <p>Democraticus examines the structural gap between the declared sovereignty of citizens and their effective authority over institutions. Its central diagnosis is the electoral double bind: citizens depend on their representatives to change the rules governing representation itself.</p>
+            <p>The project proposes that citizens must retain the authority to draft and approve their constitutional and electoral rules. Representation should be a delegated function, not a transfer of constituent sovereignty.</p>
           </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/1.The_Wrong_Name_2027.pdf">Open PDF</a>
-            <span class="file-note">1.The_Wrong_Name_2027.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="02 out of the cage intellectual self-defense epistemic audit">
-          <div>
-            <div class="num">02 / AWAKENING</div>
-            <h3>Out of the Cage</h3>
-            <p>A practical manual of intellectual self-defense with an epistemic audit, falsification tests, and counter-sophistry tools.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/2.Out_of_the_Cage_2027.pdf">Open PDF</a>
-            <span class="file-note">2.Out_of_the_Cage_2027.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="03 the troy syndrome cognitive warfare manufactured consent litmus protocol">
-          <div>
-            <div class="num">03 / AWAKENING</div>
-            <h3>The Troy Syndrome</h3>
-            <p>A forensic investigation into the psychological preparation of societies for warfare, crowd psychology, and manufactured consent.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/3.The_Troy_Syndrome_2027.pdf">Open PDF</a>
-            <span class="file-note">3.The_Troy_Syndrome_2027.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="04 the conspiracy of the lazy institutional power conditioning manifesto">
-          <div>
-            <div class="num">04 / AWAKENING</div>
-            <h3>The Conspiracy of the Lazy</h3>
-            <p>A manifesto examining institutional power, social conditioning, and the civic responsibility of informed individuals.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/4.The_Conspiracy_of_the_Lazy_2027.pdf">Open PDF</a>
-            <span class="file-note">4.The_Conspiracy_of_the_Lazy_2027.pdf</span>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <section class="stage" id="diagnosis" data-stage-section="diagnosis">
-      <div class="eyebrow">Stage II · 05–08</div>
-      <h2>Diagnosis</h2>
-      <div class="books-grid">
-        <article class="book" data-search="05 autopsy of representative democracy power double bind sortition">
-          <div>
-            <div class="num">05 / DIAGNOSIS</div>
-            <h3>Autopsy of Representative Democracy</h3>
-            <p>Foundational forensic examination of representative institutions, the electoral double bind, and circular sovereignty.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/Autopsy_of_Representative_Democracy.pdf">Open PDF</a>
-            <span class="file-note">Autopsy_of_Representative_Democracy.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="06 the alibi machine imperial hegemony colonialism geopolitics">
-          <div>
-            <div class="num">06 / DIAGNOSIS</div>
-            <h3>The Alibi Machine</h3>
-            <p>Historical and institutional investigation into how imperial hegemony has justified, organized, and perpetuated domination since 1450.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/6.The_Alibi_Machine.pdf">Open PDF</a>
-            <span class="file-note">6.The_Alibi_Machine.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="07 the monetary cage currency finance debt sovereignty">
-          <div>
-            <div class="num">07 / DIAGNOSIS</div>
-            <h3>The Monetary Cage</h3>
-            <p>Economic and institutional analysis of money, credit, sovereign debt, and how wealth converts into structural control.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/7.The_Monetary_Cage_2027.pdf">Open PDF</a>
-            <span class="file-note">7.The_Monetary_Cage_2027.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="08 the right to reality epistemic disarmament misinformation fourth power">
-          <div>
-            <div class="num">08 / DIAGNOSIS</div>
-            <h3>The Right to Reality</h3>
-            <p>Manifesto proposing access to undistorted reality as a fundamental right and a Fourth Epistemic Power.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/8.The_Right_to_Reality_2027.pdf">Open PDF</a>
-            <span class="file-note">8.The_Right_to_Reality_2027.pdf</span>
-          </div>
-        </article>
+    <section class="section" id="model">
+      <div class="wrap">
+        <div class="eyebrow">Institutional reconstruction</div>
+        <h2>The Democraticus 2.1 Model</h2>
+        <p class="lead">A revisable proposal for authentic representative democracy, organized around circular rather than pyramidal sovereignty.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="number">01 / AUTHORITY</div>
+            <h3>Citizen-controlled rules</h3>
+            <p>Citizens draft and approve the constitutional and electoral framework, with binding referendums on fundamental changes.</p>
+          </article>
+          <article class="card">
+            <div class="number">02 / OVERSIGHT</div>
+            <h3>Permanent Civic Assembly</h3>
+            <p>Stratified sortition, rotation and independent citizen oversight of the legislative, executive and judicial institutions, with safeguards for judicial independence.</p>
+          </article>
+          <article class="card">
+            <div class="number">03 / DELEGATION</div>
+            <h3>Empty Seats Rule</h3>
+            <p>Abstentions, blank ballots and invalid ballots translate into vacant seats. Undelegated electoral power remains unallocated, subject to the proposed validity and transition rules.</p>
+          </article>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="books/10.The_Democraticus_2.1_Model_2027.pdf">Read the model (PDF)</a>
+          <a class="btn" href="/simulator/">Explore the electoral simulator</a>
+        </div>
       </div>
     </section>
 
-    <section class="stage" id="reconstruction" data-stage-section="reconstruction">
-      <div class="eyebrow">Stage III · 09–11</div>
-      <h2>Reconstruction</h2>
-      <div class="books-grid">
-        <article class="book" data-search="09 architectures of democracy sortition liquid democracy cybernetics">
-          <div>
-            <div class="num">09 / RECONSTRUCTION</div>
-            <h3>Architectures of Democracy</h3>
-            <p>Comparative study of democratic models, sortition, deliberative assemblies, and pyramidal versus circular power.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/9.Architectures_of_Democracy.pdf">Open PDF</a>
-            <span class="file-note">9.Architectures_of_Democracy.pdf</span>
-          </div>
-        </article>
+    <section class="section" id="library">
+      <div class="wrap">
+        <div class="eyebrow">The Democraticus Library · 24 publications</div>
+        <h2>Five stages of intellectual exploration</h2>
+        <p>Click any stage below to expand its books and open the PDFs directly.</p>
 
-        <article class="book" data-search="10 democraticus 2.1 model empty seats rule civic assembly">
-          <div>
-            <div class="num">10 / RECONSTRUCTION</div>
-            <h3>The Democraticus 2.1 Model</h3>
-            <p>Institutional blueprint combining permanent civic assemblies, stratified sortition, referendums, and the Empty Seats Rule.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/10.The_Democraticus_2.1_Model_2027.pdf">Open PDF</a>
-            <span class="file-note">10.The_Democraticus_2.1_Model_2027.pdf</span>
-          </div>
-        </article>
+        <div class="stage-panels">
+          <details class="stage-box" id="awakening">
+            <summary>
+              <div>
+                <div class="number">I · 01–04</div>
+                <h3 style="margin:4px 0 0">Awakening</h3>
+                <p style="margin:0;font-size:15px">Language, conditioning and intellectual independence.</p>
+              </div>
+            </summary>
+            <div class="stage-books">
+              <div class="book-item">
+                <div>
+                  <h4>01. The Wrong Name</h4>
+                  <p>Why we call democracy what it is not—conceptual entry point introducing the electoral double bind.</p>
+                </div>
+                <a class="textlink" href="books/1.The_Wrong_Name_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>02. Out of the Cage</h4>
+                  <p>A practical manual of intellectual self-defense, epistemic audit, and cognitive sovereignty.</p>
+                </div>
+                <a class="textlink" href="books/2.Out_of_the_Cage_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>03. The Troy Syndrome</h4>
+                  <p>Deconstructing cognitive warfare, crowd psychology, and manufactured consent.</p>
+                </div>
+                <a class="textlink" href="books/3.The_Troy_Syndrome_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>04. The Conspiracy of the Lazy</h4>
+                  <p>Examining institutional power, social conditioning, and the civic duty of informed individuals.</p>
+                </div>
+                <a class="textlink" href="books/4.The_Conspiracy_of_the_Lazy_2027.pdf">Open PDF</a>
+              </div>
+            </div>
+          </details>
 
-        <article class="book" data-search="11 institutional systems engineering governance self-designing">
-          <div>
-            <div class="num">11 / RECONSTRUCTION</div>
-            <h3>Institutional Systems Engineering</h3>
-            <p>Interdisciplinary treatise on reverse-engineering, evaluating, and redesigning governance systems without technocratic capture.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/11.Institutional_Systems_Engineering.pdf">Open PDF</a>
-            <span class="file-note">11.Institutional_Systems_Engineering.pdf</span>
-          </div>
+          <details class="stage-box" id="diagnosis">
+            <summary>
+              <div>
+                <div class="number">II · 05–08</div>
+                <h3 style="margin:4px 0 0">Diagnosis</h3>
+                <p style="margin:0;font-size:15px">Political, economic and informational architectures of domination.</p>
+              </div>
+            </summary>
+            <div class="stage-books">
+              <div class="book-item">
+                <div>
+                  <h4>05. Autopsy of Representative Democracy</h4>
+                  <p>Foundational forensic examination of power, delegation, and circular sovereignty.</p>
+                </div>
+                <a class="textlink" href="books/Autopsy_of_Representative_Democracy.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>06. The Alibi Machine</h4>
+                  <p>Historical and institutional investigation into Western imperial hegemony from 1450 to the present.</p>
+                </div>
+                <a class="textlink" href="books/6.The_Alibi_Machine.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>07. The Monetary Cage</h4>
+                  <p>Currency, sovereign debt, and how accumulated wealth converts into institutional domination.</p>
+                </div>
+                <a class="textlink" href="books/7.The_Monetary_Cage_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>08. The Right to Reality</h4>
+                  <p>Manifesto of epistemic disarmament proposing a Fourth Epistemic Power.</p>
+                </div>
+                <a class="textlink" href="books/8.The_Right_to_Reality_2027.pdf">Open PDF</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="stage-box" id="reconstruction">
+            <summary>
+              <div>
+                <div class="number">III · 09–11</div>
+                <h3 style="margin:4px 0 0">Reconstruction</h3>
+                <p style="margin:0;font-size:15px">Democratic architecture and Institutional System Engineering.</p>
+              </div>
+            </summary>
+            <div class="stage-books">
+              <div class="book-item">
+                <div>
+                  <h4>09. Architectures of Democracy</h4>
+                  <p>Comparative history and theory of sortition, assemblies, and circular citizen power.</p>
+                </div>
+                <a class="textlink" href="books/9.Architectures_of_Democracy.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>10. The Democraticus 2.1 Model</h4>
+                  <p>Blueprint combining permanent civic assemblies, referendums, and the Empty Seats Rule.</p>
+                </div>
+                <a class="textlink" href="books/10.The_Democraticus_2.1_Model_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>11. Institutional Systems Engineering</h4>
+                  <p>Interdisciplinary methodology for reverse-engineering, evaluating, and redesigning governance.</p>
+                </div>
+                <a class="textlink" href="books/11.Institutional_Systems_Engineering.pdf">Open PDF</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="stage-box" id="transformation">
+            <summary>
+              <div>
+                <div class="number">IV · 12–17</div>
+                <h3 style="margin:4px 0 0">Transformation</h3>
+                <p style="margin:0;font-size:15px">Peaceful change, electoral reform and civic education.</p>
+              </div>
+            </summary>
+            <div class="stage-books">
+              <div class="book-item">
+                <div>
+                  <h4>12. The Irreducible Minority Hypothesis</h4>
+                  <p>The science of dissent, conformity, tipping points, and peaceful social change.</p>
+                </div>
+                <a class="textlink" href="books/12.The_Irreducible_Minority_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>13. Domination ON/OFF</h4>
+                  <p>Operational manual on how systems of control persist and how to switch to autonomy.</p>
+                </div>
+                <a class="textlink" href="books/13.Domination_ON_OFF.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>14. The Voter's Guide</h4>
+                  <p>How to use elections, electoral reform, and the Empty Seats Rule to reclaim sovereignty.</p>
+                </div>
+                <a class="textlink" href="books/14.The_Voter%27s_Guide_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>15. Sovereign Citizens</h4>
+                  <p>Model citizen constitution, electoral code, and peaceful transition procedures.</p>
+                </div>
+                <a class="textlink" href="books/15.Sovereign_Citizens_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>16. The Democraticus 2.1 Strategic Compendium</h4>
+                  <p>Illustrated manual linking the Democraticus 2.1 model with civic organization and reform.</p>
+                </div>
+                <a class="textlink" href="books/16.The_Democraticus_2.1_Strategic_Compendium_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>17. Democracy Sized for Children (and Adults)</h4>
+                  <p>A progressive curriculum for civic knowledge, critical thinking, and democratic participation.</p>
+                </div>
+                <a class="textlink" href="books/17.Democracy_Sized_for_Children_(and_Adults)_2027.pdf">Open PDF</a>
+              </div>
+            </div>
+          </details>
+
+          <details class="stage-box" id="maturity">
+            <summary>
+              <div>
+                <div class="number">V · 18–24</div>
+                <h3 style="margin:4px 0 0">Maturity</h3>
+                <p style="margin:0;font-size:15px">Ethics, ecology, collective metacognition and human mobility.</p>
+              </div>
+            </summary>
+            <div class="stage-books">
+              <div class="book-item">
+                <div>
+                  <h4>18. A Modest Proposal to Humanity</h4>
+                  <p>Philosophical inquiry challenging exceptionalism and establishing ethical boundaries against subjugation.</p>
+                </div>
+                <a class="textlink" href="books/18.A_modest_proposal_to_humanity_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>19. Abstract Principles for a Fair and Sustainable Society</h4>
+                  <p>A deliberative guide for civic assemblies on dignity, stewardship, and temporal equity.</p>
+                </div>
+                <a class="textlink" href="books/19.Abstract_Principles_for_a_fair_and_sustainable_Society.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>20. Charter of the Rights of Life on Earth</h4>
+                  <p>Universal declaration recognizing the intrinsic value of life across 23 articles.</p>
+                </div>
+                <a class="textlink" href="books/20.Charter_of_the_Rights_of_Life_on_Earth.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>21. Implementation Manual</h4>
+                  <p>Companion guide translating the Charter into measurable objectives and ecological governance.</p>
+                </div>
+                <a class="textlink" href="books/21.Implementation_Manual_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>22. The Green Book</h4>
+                  <p>Practical manual for regenerative communities, soil restoration, and rainwater management.</p>
+                </div>
+                <a class="textlink" href="books/22.The_Green_Book.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>23. The Metacognitive Species</h4>
+                  <p>Systemic treatise on information pollution, collective error-correction, and metacognitive sovereignty.</p>
+                </div>
+                <a class="textlink" href="books/23.The_Metacognitive_Species_2027.pdf">Open PDF</a>
+              </div>
+              <div class="book-item">
+                <div>
+                  <h4>24. The Migration Equation</h4>
+                  <p>Investigation into migration causes, historical responsibility, protection, and cooperation.</p>
+                </div>
+                <a class="textlink" href="books/24.The_Migration_Equation.pdf">Open PDF</a>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <article class="card" style="margin-top:18px">
+          <div class="number">24 / MATURITY · 2027</div>
+          <h3>The Migration Equation</h3>
+          <p><em>From Historical Responsibility to a New Architecture of Human Mobility</em></p>
+          <p>An Institutional System Engineering investigation into the causes of migration, causal responsibility, humanitarian protection, reciprocal civic responsibilities, structured integration and international cooperation. Its objective is the freedom to migrate and the meaningful possibility of remaining in one’s homeland.</p>
+          <a class="textlink" href="books/24.The_Migration_Equation.pdf">Read The Migration Equation (PDF)</a>
         </article>
+        <div class="actions">
+          <a class="btn primary" href="books/1.The_Wrong_Name_2027.pdf">Start with The Wrong Name (PDF)</a>
+        </div>
       </div>
     </section>
 
-    <section class="stage" id="transformation" data-stage-section="transformation">
-      <div class="eyebrow">Stage IV · 12–17</div>
-      <h2>Transformation</h2>
-      <div class="books-grid">
-        <article class="book" data-search="12 irreducible minority dissent conformity social change">
-          <div>
-            <div class="num">12 / TRANSFORMATION</div>
-            <h3>The Irreducible Minority Hypothesis</h3>
-            <p>Explores dissent, preference falsification, tipping points, and how committed minorities enable peaceful institutional change.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/12.The_Irreducible_Minority_2027.pdf">Open PDF</a>
-            <span class="file-note">12.The_Irreducible_Minority_2027.pdf</span>
-          </div>
-        </article>
+    <section class="section">
+      <div class="wrap">
+        <div class="eyebrow">From research to practice</div>
+        <h2>Examine. Test. Participate.</h2>
+        <div class="grid">
+          <article class="card">
+            <h3>Test the assumptions</h3>
+            <p>Explore the electoral double bind and the implications of alternative electoral rules.</p>
+            <a class="textlink" href="/simulator/">Open the simulator</a>
+          </article>
+          <article class="card">
+            <h3>Develop civic institutions</h3>
+            <p>Explore the project’s proposals for permanent citizen assemblies and peaceful institutional transition.</p>
+            <a class="textlink" href="/assemblies/">Explore assemblies</a>
+          </article>
+          <article class="card">
+            <h3>Challenge the project</h3>
+            <p>Examine the arguments, identify errors and contribute alternative proposals. No model should be exempt from scrutiny.</p>
+            <a class="textlink" href="/about-you/">Your role</a>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <article class="book" data-search="13 domination on off autonomy mirror method transition">
-          <div>
-            <div class="num">13 / TRANSFORMATION</div>
-            <h3>Domination ON/OFF</h3>
-            <p>Operational manual mapping how domination structures persist and how communities transition toward verifiable autonomy.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/13.Domination_ON_OFF.pdf">Open PDF</a>
-            <span class="file-note">13.Domination_ON_OFF.pdf</span>
-          </div>
-        </article>
+    <section class="section">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">Open by design</div>
+          <h2>Not a party. Not a doctrine.</h2>
+        </div>
+        <div>
+          <p>Democraticus is an independent, open intellectual project. Its publications are freely available for reading, criticism, translation and adaptation under Creative Commons BY-SA 4.0.</p>
+          <p>No party affiliation, personal allegiance or financial contribution is required. The objective is not to establish a new authority over citizens, but to develop their capacity to examine and redesign the institutions through which they govern themselves.</p>
+          <a class="textlink" href="/about/">About the project</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <article class="book" data-search="14 voters guide elections empty seats rule">
-          <div>
-            <div class="num">14 / TRANSFORMATION</div>
-            <h3>The Voter's Guide</h3>
-            <p>International guide to electoral reform, the electoral double bind, and translating undelegated votes into empty seats.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/14.The_Voter%27s_Guide_2027.pdf">Open PDF</a>
-            <span class="file-note">14.The_Voter's_Guide_2027.pdf</span>
-          </div>
-        </article>
-
-        <article class="book" data-search="15 sovereign citizens constitutional engineering protest">
-          <div>
-            <div class="num">15 / TRANSFORMATION</div>
-            <h3>Sovereign Citizens</h3>
-            <p>Practical framework with model citizen constitutions, electoral codes, stress tests, and peaceful transition procedures.</p>
-          </div>
-          <div class="book-links">
-            <a class="btn-pdf" href="/books/15
+  <footer>
+    <div class="wrap">
+      © Democraticus 2025–2027 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">Creative Commons BY-SA 4.0</a><br>
+      From Homo sapiens to Homo democraticus — an invitation to institutional evolution.
+    </div>
+  </footer>
+</body>
+</html>
